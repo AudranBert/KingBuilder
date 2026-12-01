@@ -114,7 +114,7 @@ Effets :
 
 La tour coûte 4 bois et 1 blé et accepte uniquement les plaines et forêts révélées sans bâtiment, y compris un drapeau ou une annexe compatible. Sur un drapeau, sa garnison en prend le contrôle. Sa case devient praticable.
 
-`deckSize` correspond à la pioche, actuellement 116. `weight` indique les exemplaires ; `maxFamilyCopies` limite une famille à 12 cartes, variantes comprises. Le donjon reste hors pioche.
+`deckSize` correspond à la pioche, actuellement 61. `weight` indique les exemplaires ; une valeur de 0 retire une variante de la pioche et du catalogue tout en conservant sa définition pour les anciennes parties. `maxFamilyCopies` limite une famille à 12 cartes, variantes comprises. Le donjon reste hors pioche.
 
 Quantités par famille, variantes comprises : défrichement 8 ; autres niveaux 0 (pont et tunnel) 6 chacun ; niveaux 1 6 chacun ; niveaux 2 5 chacun, sauf maison 7, caserne 6 et tour 6. Le donjon initial reste hors pioche. Les 5 ports se répartissent en 2 de base, 2 carrés et 1 en L ; les 6 pêcheurs en 2 par motif. Les pêcheurs coûtent 1 matériau et produisent 2 nourritures par action Produire. Motifs : `rrr` (bateau sur une extrémité en rivière), `prr` et `rr / xp` (cabane sur la plaine) ; `r` = rivière, `p` = plaine portant le bâtiment, `x` = case ignorée.
 
@@ -138,3 +138,13 @@ Chaque offre impose une contribution après son apparition : le seuil individuel
 Les noms historiques de certaines missions sont conservés comme identifiants de catalogue ; leur ressource est toujours déterminée par le champ `resource` actuel.
 
 Les bâtiments de niveau 0 et 1 valent 0 point. Tout bâtiment détruit revient en fin de pioche. La métrique de mission `built-distinct` compte les familles construites au moins une fois (variantes regroupées), aux paliers 2 / 4 / 6 ; `built` conserve le nombre total de constructions.
+
+## Livret de règles
+
+- `rules/rules.fr.md` : règles en français.
+- `rules/rules.en.md` : règles en anglais.
+- Le livret présente le jeu de base en 1 contre 1. Il reste identique dans tous les modes et avec tous les réglages.
+- Utiliser `## Titre`, `- élément de liste` ou un paragraphe simple. Le HTML et les autres syntaxes Markdown ne sont pas interprétés.
+- Les variables `{{size}}`, `{{rounds}}` et `{{openingCount}}` reprennent les réglages par défaut, jamais ceux de la partie en cours.
+- Les variables `{{flagPoints}}`, `{{goldPerPoint}}`, `{{workerMoves}}`, `{{singleTerrainCost}}` et `{{rerollCost}}` reprennent les constantes du jeu.
+- Après modification, lancer `npm run build`, puis recharger le site.
